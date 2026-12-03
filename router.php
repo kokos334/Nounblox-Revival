@@ -16,7 +16,14 @@ if (is_dir($file)) {
 // strip .aspx / .ashx / .html then try .php
 $base = preg_replace('/\.(aspx|ashx|html)$/i', '', $uri);
 $phpfile = $docroot . $base . '.php';
-if (is_file($phpfile)) { require $phpfile; return; }
+if (is_file($phpfile)) {
+    // pages use includes relative to their own folder (like Apache did)
+    $olddir = getcwd();
+    chdir(dirname($phpfile));
+    require $phpfile;
+    chdir($olddir);
+    return;
+}
 
 // unknown -> error page
 http_response_code(404);
