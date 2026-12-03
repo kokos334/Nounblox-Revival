@@ -140,6 +140,18 @@ function forumtime($ts)
 
 } // die(forumtime(time()));
 
+// basic profanity filter: returns the offending word, or "OK" if none found
+function FilterString($text) {
+    $words = array('fuck','shit','bitch','asshole','cunt','nigger','nigga','faggot','dick','bastard','whore','slut','rape','penis','vagina');
+    $lower = strtolower($text);
+    foreach ($words as $word) {
+        if (strpos($lower, $word) !== false) {
+            return $word;
+        }
+    }
+    return "OK";
+}
+
 $now = time();
 $timeout = 5; 
 $xp = 60;
